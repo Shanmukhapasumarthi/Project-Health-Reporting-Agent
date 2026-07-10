@@ -69,3 +69,8 @@ htmlcov/
 
 # Microsoft Office temporary files
 ~$*
+
+# ==========================================
+# Project Input Files
+# ==========================================
+project_plans/
