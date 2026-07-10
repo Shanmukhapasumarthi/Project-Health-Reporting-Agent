@@ -1,0 +1,4 @@
+openpyxl>=3.1
+python-pptx>=1.0     # required — builds the executive presentation
+groq>=0.9             # optional — only needed for LLM-generated narratives
+schedule>=1.2          # optional — only needed for the --schedule bonus feature

@@ -1,0 +1,181 @@
+{
+  "portfolio": {
+    "project_count": 2,
+    "status_counts": {
+      "GREEN": 1,
+      "AMBER": 0,
+      "RED": 1
+    },
+    "avg_score": 46.2,
+    "avg_pct_complete": 57.5,
+    "sample_size_caveat": true,
+    "at_risk_mismatches": [
+      {
+        "project_name": "S2P Project",
+        "at_risk_tag": "High",
+        "tag_score": 90,
+        "computed_score": 23.3,
+        "gap": 66.7
+      }
+    ],
+    "overdue_prevalence": {
+      "projects_with_overdue_tasks": 2,
+      "total_projects": 2,
+      "prevalence_rate": 1.0,
+      "total_overdue_tasks": 44,
+      "portfolio_overdue_rate": 0.05
+    },
+    "phase_hotspots": [
+      {
+        "phase": "Build",
+        "overdue": 1,
+        "total": 1,
+        "overdue_rate": 1.0,
+        "projects_affected": [
+          "S2P Project"
+        ]
+      },
+      {
+        "phase": "Migration",
+        "overdue": 1,
+        "total": 1,
+        "overdue_rate": 1.0,
+        "projects_affected": [
+          "S2P Project"
+        ]
+      }
+    ],
+    "progress_gap_ranking": [
+      {
+        "project_name": "Project Plan B",
+        "project_stage": "Training Phase I",
+        "progress_gap": 14.8
+      },
+      {
+        "project_name": "S2P Project",
+        "project_stage": "Configuration and Build phase",
+        "progress_gap": -14.1
+      }
+    ],
+    "insights": [
+      "Manual 'At Risk' tagging doesn't reliably predict computed risk: 1 of 2 project(s) show a mismatch of 66.7 points or more between their leadership tag and the computed score (worst case: 'S2P Project', tagged 'High' but scoring 23.3).",
+      "Schedule slippage is a portfolio-wide pattern, not isolated to Red projects: 2 of 2 project(s) (100%) have at least one overdue task, 44 overdue tasks in total.",
+      "'Build' is the riskiest phase across the portfolio: 1 of 1 tasks tagged to this phase are overdue (100%), across 1 project(s).",
+      "'Project Plan B' (Training Phase I) is the furthest behind plan (behind by 14.8 pts), while 'S2P Project' (Configuration and Build phase) is furthest ahead (ahead by 14.1 pts) \u2014 worth checking whether earlier-lifecycle stages are systematically under-resourced.",
+      "Note: only 2 project(s) were available for this analysis. Patterns above are directional observations, not statistically robust trends \u2014 re-run once the portfolio includes 5+ projects for higher-confidence trend detection."
+    ],
+    "recommendations": [
+      "Escalate immediately: Project Plan B \u2014 assign additional resources to clear overdue critical-path items before they push further into the schedule.",
+      "Standardize the 'At Risk' tagging process against the computed schedule/blocker signals so a 'High' tag means the same thing on every account.",
+      "Track overdue-task rate as a standing leading indicator across the whole portfolio, not just within each project's own report.",
+      "Focus process improvement on the 'Build' phase specifically \u2014 it is the most common point of delay across projects reviewed.",
+      "Require every PM to log at least one status comment per week \u2014 projects with richer comment logs produced a more reliable sentiment signal in this analysis."
+    ]
+  },
+  "projects": [
+    {
+      "project_name": "Project Plan B",
+      "project_manager": "Rajat Bothra",
+      "status": "RED",
+      "score": 69.1,
+      "pct_complete": 44.0,
+      "project_stage": "Training Phase I",
+      "at_risk_tag": "High",
+      "overdue_critical_count": 1,
+      "overdue_any_count": 25,
+      "total_tasks": 383,
+      "progress_gap": 14.75,
+      "phase_health": {
+        "Unclassified": {
+          "total": 383,
+          "completed": 149,
+          "overdue": 25,
+          "avg_pct_complete": 43.6
+        }
+      },
+      "hard_trigger": "Source Schedule Health flag is already RED."
+    },
+    {
+      "project_name": "S2P Project",
+      "project_manager": "Aftab Hashambhai",
+      "status": "GREEN",
+      "score": 23.3,
+      "pct_complete": 71.0,
+      "project_stage": "Configuration and Build phase",
+      "at_risk_tag": "High",
+      "overdue_critical_count": 0,
+      "overdue_any_count": 19,
+      "total_tasks": 493,
+      "progress_gap": -14.051771117166219,
+      "phase_health": {
+        "Unclassified": {
+          "total": 483,
+          "completed": 255,
+          "overdue": 17,
+          "avg_pct_complete": 86.7
+        },
+        "Project Initiation": {
+          "total": 1,
+          "completed": 1,
+          "overdue": 0,
+          "avg_pct_complete": 100.0
+        },
+        "Data Gathering": {
+          "total": 1,
+          "completed": 1,
+          "overdue": 0,
+          "avg_pct_complete": 100.0
+        },
+        "Requirement Workshop": {
+          "total": 1,
+          "completed": 1,
+          "overdue": 0,
+          "avg_pct_complete": 100.0
+        },
+        "Build": {
+          "total": 1,
+          "completed": 0,
+          "overdue": 1,
+          "avg_pct_complete": 98.0
+        },
+        "Pre UAT": {
+          "total": 1,
+          "completed": 1,
+          "overdue": 0,
+          "avg_pct_complete": 100.0
+        },
+        "UAT": {
+          "total": 1,
+          "completed": 1,
+          "overdue": 0,
+          "avg_pct_complete": 100.0
+        },
+        "TTT": {
+          "total": 1,
+          "completed": 1,
+          "overdue": 0,
+          "avg_pct_complete": 100.0
+        },
+        "Migration": {
+          "total": 1,
+          "completed": 0,
+          "overdue": 1,
+          "avg_pct_complete": 97.0
+        },
+        "Go Live": {
+          "total": 1,
+          "completed": 1,
+          "overdue": 0,
+          "avg_pct_complete": 100.0
+        },
+        "Hypercare": {
+          "total": 1,
+          "completed": 0,
+          "overdue": 0,
+          "avg_pct_complete": 6.0
+        }
+      },
+      "hard_trigger": ""
+    }
+  ]
+}
