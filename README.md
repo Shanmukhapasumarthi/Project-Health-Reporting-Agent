@@ -1,122 +1,273 @@
-# Project Health Reporting Agent — README
+# Project Health Reporting Agent
 
-## What this is
-An AI agent that reads real client project plans (Smartsheet-style Gantt exports), assigns a Red/Amber/Green status with plain-English reasoning, detects trends across the whole portfolio, and automatically generates a VP-ready executive presentation — no manual report writing, no manually-built slides.
+An AI-powered Project Health Reporting Agent that automatically analyzes project plans, determines project health using a deterministic Red-Amber-Green (RAG) methodology, generates weekly project reports, and produces a monthly executive portfolio presentation.
 
-Built and tested against the two real project plans provided: **Project Plan B** (Zycus / UniSan S2P Implementation) and **S2P Project** (Zycus / Outokumpu Implementation).
+---
 
-## Architecture
+# Project Overview
+
+Leadership teams often spend significant time collecting weekly project updates from Project Managers. This project automates that process by reading project plans, evaluating project health using predefined business rules, generating plain-English explanations, and producing executive-ready reports.
+
+The solution is designed to work with Smartsheet/MS Project-style Excel exports and scales from a few projects to an entire portfolio.
+
+---
+
+# Features
+
+- Reads Excel project plans automatically
+- Calculates project health using a deterministic RAG framework
+- Generates plain-English reasoning behind every RAG decision
+- Handles incomplete or messy project data gracefully
+- Produces weekly Markdown reports for every project
+- Performs cross-project portfolio analysis
+- Identifies portfolio-wide trends and risks
+- Generates a fully automated executive PowerPoint presentation
+- Optional AI-generated explanations using Groq LLM
+- Can be scheduled to run weekly
+
+---
+
+# Project Structure
 
 ```
-Excel (.xlsx)
-     │
-     ▼
-core/excel_reader.py     — defensive parsing, never crashes on messy data
-     │
-     ▼
-core/signals.py          — 5 weighted signals (config-driven)
-     │
-     ▼
-core/rag_engine.py       — composite score + hard-trigger overrides → RAG status
-     │
-     ├──▶ reports/narrative.py + report_generator.py ──▶ weekly .md report (per project)
-     │
-     └──▶ reports/portfolio_analyzer.py   — cross-project trend detection
-                   │
-                   ▼
-          reports/presentation_generator.py ──▶ Executive .pptx (fully automated)
+project_health_agent_deliverable/
+
+│── main.py
+
+├── config/
+│   ├── config.py
+│   └── constants.py
+
+├── core/
+│   ├── excel_reader.py
+│   ├── signals.py
+│   ├── rag_engine.py
+│   └── phase_analysis.py
+
+├── reports/
+│   ├── narrative.py
+│   ├── report_generator.py
+│   ├── portfolio_analyzer.py
+│   └── presentation_generator.py
+
+├── models/
+│   └── models.py
+
+├── utils/
+│   ├── helpers.py
+│   └── logger.py
+
+├── project_plans/
+│   ├── Project Plan B.xlsx
+│   └── S2P Project.xlsx
+
+├── outputs/
+
+├── rag_methodology.md
+
+└── README.md
 ```
 
+---
+
+# RAG Decision Methodology
+
+The project determines project health using five weighted business signals.
+
+| Signal | Weight |
+|---------|---------|
+| Schedule Health | 40% |
+| Progress vs Time Elapsed | 20% |
+| At-Risk Rating / On-Hold Tasks | 15% |
+| Blockers | 15% |
+| Stakeholder Sentiment | 10% |
+
+Budget burn was intentionally excluded because the supplied project plans contain no budget or financial information. Rather than inventing values, the system reports the signal as unavailable and redistributes its weight across the remaining signals.
+
+---
+
+# RAG Decision Matrix
+
+| Status | Meaning | Typical Action |
+|----------|-------------------------------|-----------------------------|
+| 🟢 Green | Project is progressing as planned with no significant risks. | Continue normal monitoring. |
+| 🟡 Amber | Emerging risks require attention before they become critical. | Review and mitigate identified risks. |
+| 🔴 Red | Project has significant schedule issues or critical blockers. | Immediate leadership escalation and recovery planning. |
+
+---
+
+# Hard Trigger Rules
+
+Certain situations automatically force the project into **RED** regardless of the weighted score.
+
+These include:
+
+- Schedule Health is already marked as **Red**
+- Two or more critical-path tasks are overdue
+
+This prevents severe project issues from being hidden by averaging.
+
+---
+
+# Design Decisions
+
+## Deterministic RAG Engine
+
+The project health decision is produced using deterministic business rules rather than an LLM.
+
+This guarantees:
+
+- Explainable decisions
+- Repeatable results
+- Consistent outputs
+- Executive trust
+
+The optional LLM is used only for improving the natural-language explanation and never determines the RAG status.
+
+---
+
+## Handling Missing Data
+
+The agent never crashes because of incomplete project plans.
+
+Examples include:
+
+- Missing Project Name
+- Missing % Complete
+- Invalid Dates
+- #UNPARSEABLE values
+- Missing Budget Information
+
+Whenever information is unavailable, the report explicitly records the missing field and falls back to a neutral assumption instead of treating missing data as healthy.
+
+---
+
+# Workflow
+
 ```
-project_health_agent/
-    core/                   # data ingestion + per-project scoring
-        excel_reader.py
-        signals.py
-        rag_engine.py
-        phase_analysis.py
-    reports/                # everything that turns a score into a document
-        narrative.py
-        prompts.py
-        report_generator.py
-        portfolio_analyzer.py        # Phase 3 trend intelligence
-        presentation_generator.py    # Phase 3 deck automation
-    config/
-        config.py           # every tunable number (weights, thresholds, keywords)
-        constants.py        # fixed labels (RAG names, colors, sheet names)
-    models/
-        models.py           # all dataclasses (Task, ProjectData, Signal, RAGResult, ProjectResult)
-    utils/
-        logger.py           # central logging, no print()
-        helpers.py          # safe_div, format_pct, format_date, etc.
-    main.py                 # CLI entry point + validation + orchestration
+Excel Project Plans
+        │
+        ▼
+Excel Reader
+        │
+        ▼
+Signal Extraction
+        │
+        ▼
+RAG Engine
+        │
+        ▼
+Weekly Report Generator
+        │
+        ├──────────────► Weekly Markdown Report
+        │
+        ▼
+Portfolio Analyzer
+        │
+        ▼
+Executive Presentation Generator
+        │
+        ▼
+PowerPoint Presentation
 ```
 
-## Deliverables in this package
-| File | What it is |
-|---|---|
-| `rag_methodology.md` | Phase 1 — the one-page RAG scoring framework |
-| `project_health_agent/` | Phase 2 & 3 — the working agent (Python package) |
-| `outputs/Project_Plan_B_weekly_report.md` | Sample weekly output for Project Plan B |
-| `outputs/S2P_Project_weekly_report.md` | Sample weekly output for S2P Project |
-| `outputs/portfolio_summary.json` | Machine-readable portfolio rollup (status counts, mismatches, hotspots, insights, recommendations) |
-| `outputs/Executive_Portfolio_Health_Presentation.pptx` | 7-slide executive deck — generated by `presentation_generator.py`, not built by hand |
+---
 
-## How to run it
-Run from the **parent directory** of `project_health_agent/` (it's a proper Python package, run as a module so relative imports resolve):
+# Output Files
+
+After execution, the project generates:
+
+```
+outputs/
+
+Project_Plan_B_weekly_report.md
+
+S2P_Project_weekly_report.md
+
+portfolio_summary.json
+
+Executive_Portfolio_Health_Presentation.pptx
+```
+
+---
+
+# Running the Project
+
+Run against all project plans inside the project_plans folder.
 
 ```bash
-pip install -r project_health_agent/requirements.txt
-
-# Run once against specific files
-python -m project_health_agent.main --files "Project_Plan_B.xlsx" "S2P_Project.xlsx" --outdir outputs
-
-# Or point at a folder of plans — works for 2 files or 200
-python -m project_health_agent.main --folder ./project_plans --outdir outputs
-
-# Bonus: run automatically every Monday at 8am (foreground process)
-python -m project_health_agent.main --folder ./project_plans --outdir outputs --schedule monday08:00
+python main.py --folder project_plans
 ```
 
-Each run produces: one markdown weekly report per project, `portfolio_summary.json` (the cross-project analysis), and the executive `.pptx` — all three regenerate automatically from whatever `.xlsx` files you point it at.
+Specify a custom output directory.
 
-**Input validation:** a missing folder, a missing file, a non-`.xlsx` file, or a corrupted workbook produces a clear error message (via `core/excel_reader.ProjectPlanError` and `main._validate_inputs`) instead of a stack trace. If one file in a batch fails, the others still process — it's logged and skipped, not fatal.
+```bash
+python main.py --folder project_plans --outdir outputs
+```
 
-**Optional LLM narrative:** set `GROQ_API_KEY` in your environment and the agent calls `llama-3.1-8b-instant` (config.py `GROQ_MODEL`, matching this project's established default LLM) to write the "why this status" section instead of the built-in template. Without a key, it uses the template — the agent never breaks because a key is missing.
+Process specific project plans.
 
-## Design decisions & why
+```bash
+python main.py --files "project_plans/Project Plan B.xlsx" "project_plans/S2P Project.xlsx"
+```
 
-**Every tunable number lives in `config.py`, not scattered across files.**
-Signal weights, RAG thresholds, hard-trigger limits, keyword lists, and the Groq model name are all in one place. Want to re-weight schedule health from 40% to 50%, or change the Amber/Red cutoff? One file, one edit — nothing else in the codebase needs to change.
+Bonus (weekly scheduling)
 
-**Rule-based scoring core, LLM as an optional narrative layer, not the decision-maker.**
-A RAG status feeding executive decisions needs to be explainable and reproducible — the same inputs must always produce the same color. So the Green/Amber/Red decision comes from a deterministic weighted-signal formula (`core/rag_engine.py`), not an LLM call. The LLM (Groq) is only ever asked to explain a decision the rule engine already made, using the exact evidence shown in the report's signal scorecard — it can't invent a reason that isn't backed by the sheet. The prompt template itself lives in `reports/prompts.py`, separate from the calling logic in `narrative.py`, so it can be iterated on independently.
+```bash
+python main.py --folder project_plans --schedule monday08:00
+```
 
-**Hard-trigger overrides instead of pure weighted averaging.**
-A weighted average can let one severe issue get "diluted" by four healthy signals. A Red source Schedule Health flag, or 2+ overdue critical tasks (`config.MIN_OVERDUE_CRITICAL_FOR_HARD_RED`), forces the status to RED regardless of the composite score — a real PM would never call a project Green just because most things look fine while a critical-path task is on fire.
+---
 
-**Portfolio analysis is its own module, not a side effect of looping over projects.**
-`reports/portfolio_analyzer.py` is the piece that actually answers "identify trends across projects" instead of just collecting per-project results. It takes a list of `ProjectResult` records and computes, generically for N projects:
-- **At-Risk tag vs. computed score mismatches** — flags when a leadership "High/Medium/Low" tag disagrees with the computed risk score by more than `config.AT_RISK_TAG_SCORE_MISMATCH_THRESHOLD` points.
-- **Portfolio-wide overdue-task prevalence** — what fraction of projects have overdue tasks, not just whether one specific project does.
-- **Phase-level hotspots** — aggregates every project's phase breakdown (UAT, Build, Migration, etc.) into one portfolio-wide view, flagging any phase whose overdue rate crosses `config.PHASE_OVERDUE_RATE_FLAG_THRESHOLD`.
-- **Progress-gap ranking** — orders projects by how far ahead/behind plan they are, and calls out lifecycle-stage patterns when they're present.
+# Optional LLM Integration
 
-Insights and recommendations are generated as plain-language strings from these computations — nothing here is hardcoded to "Project Plan B" or "S2P Project" by name; the same code produces different sentences for a different portfolio.
+If a `GROQ_API_KEY` is available, the system generates richer executive explanations using the Groq API.
 
-**The presentation is generated, not hand-built.**
-`reports/presentation_generator.py` takes the `PortfolioAnalysis` + `ProjectResult` list directly and builds the `.pptx` with `python-pptx` — charts, cards, and recommendation counts are all driven by the data. Re-running `main.py` against a different set of project plans regenerates a different deck automatically. It also scales layout: 4 or fewer projects render as detail cards; more than that collapses to a table, so this doesn't break once pointed at a 100+ project portfolio.
+If no API key is provided, the application automatically falls back to a deterministic template.
 
-**Every field read defensively — nothing crashes on messy data.**
-Both sample files contained `#UNPARSEABLE` cells, blank project names, and no budget/cost columns at all. `core/excel_reader.py` records each gap as an explicit "data quality note" (visible in every weekly report) and the affected signal falls back to a stated, neutral assumption rather than guessing. Budget burn specifically is flagged as unavailable, and its intended weight is redistributed across the other five signals rather than fabricated (see `rag_methodology.md`).
+The core project health decision never depends on the LLM.
 
-**What the data actually showed (this cycle):**
-- One of two projects shows a large mismatch between its manual "At Risk: High" tag and its computed score — the manual tag alone isn't a reliable signal on its own.
-- Schedule slippage (overdue tasks) shows up in both the Red and the Green project — it's a portfolio pattern, not isolated to troubled accounts.
-- The Red project (Training Phase I, earlier lifecycle stage) is ~15 points behind plan; the Green project (Configuration & Build, further along) is ~14 points ahead.
+---
 
-## Known limitations / honest caveats
-- **Only 2 sample project plans were available.** `portfolio_analyzer.py` is written to scale to 100+ projects — it just iterates the same computation over every `ProjectResult` in the list — but with two data points, `sample_size_caveat` is set and the generated insights explicitly say the patterns are directional observations, not statistically robust trends, rather than overstating confidence.
-- **No budget/cost data exists in either source file**, so budget burn is not scored — see `rag_methodology.md` for the exact assumption and how to add it back in if a future project plan includes it.
-- **`Phase/Milestone` is populated inconsistently between clients** (Project Plan B doesn't use it at all; S2P Project uses it only on a handful of rollup rows) — the agent handles this gracefully (falls back to "Unclassified", excluded from phase-hotspot aggregation) rather than crashing, but the phase-level trend view is naturally thin with so few tagged rows. Recommend standardizing this field across PMs going forward.
-- **Sentiment analysis is keyword-based**, not a trained classifier — fast, deterministic, and transparent, but a sarcastic or ambiguous comment could be misread. Acceptable trade-off at 10% signal weight; the optional Groq LLM pass could be extended to re-score sentiment for higher nuance.
-- **Recommendations are template-generated from computed conditions**, not free-form LLM output — this keeps them consistent and auditable, but means the phrasing is somewhat formulaic. Wiring `reports/prompts.py` into the recommendation step too (rather than just the weekly narrative) would be the natural next step if richer language is wanted.
+# Libraries Used
+
+- openpyxl
+- python-pptx
+- schedule
+- groq (optional)
+
+---
+
+# Assumptions
+
+- Budget information is unavailable in the supplied project plans.
+- Today's Date is taken from the Summary sheet if available; otherwise, the system clock is used.
+- Missing values never stop execution.
+- Sentiment analysis is keyword-based.
+- The methodology scales to portfolios containing many projects.
+
+---
+
+# Future Improvements
+
+- Budget burn analysis
+- Advanced NLP-based stakeholder sentiment
+- Interactive dashboard
+- FastAPI deployment
+- Web frontend
+- Email report automation
+- Database integration
+- Multi-project trend analytics
+
+---
+
+# Deliverables
+
+- One-page RAG Methodology
+- Working AI Agent
+- Weekly Project Reports
+- Portfolio Summary
+- Executive PowerPoint Presentation
+- README Documentation
+
+---
