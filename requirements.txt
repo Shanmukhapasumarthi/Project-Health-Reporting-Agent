@@ -12,3 +12,4 @@ streamlit>=1.30.0      # Web dashboard UI for file uploads, HITL approvals & dow
 # Optional AI LLM Integration & Automation
 groq>=0.9              # LLM client for executive reasoning generation (llama-3.1-8b-instant)
 schedule>=1.2          # Weekly automated cron/schedule runner
+python-dotenv
