@@ -1,15 +1,20 @@
 # Core Excel & Presentation Generators
-openpyxl>=3.1          # Reads and parses Smartsheet/MS Project exports (.xlsx)
-python-pptx>=1.0       # Generates executive PowerPoint presentations (.pptx)
+
+openpyxl==3.1.5
+python-pptx==1.0.2
 
 # LangGraph & Agent Orchestration Engine
-langgraph>=0.2.0       # Stateful graph workflow engine (State, Nodes, Edges)
-langchain-core>=0.3.0   # Base primitives for LangGraph execution
+
+langgraph==1.0.2
+langchain-core==1.5.2
+langchain-groq == 1.1.2
 
 # Interactive Web Dashboard UI
-streamlit>=1.30.0      # Web dashboard UI for file uploads, HITL approvals & downloads
+
+streamlit==1.60.0
 
 # Optional AI LLM Integration & Automation
-groq>=0.9              # LLM client for executive reasoning generation (llama-3.1-8b-instant)
-schedule>=1.2          # Weekly automated cron/schedule runner
-python-dotenv
+
+groq==0.30.0
+schedule==1.2.2
+python-dotenv==1.2.2
