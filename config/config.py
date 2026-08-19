@@ -1,15 +1,7 @@
-"""
-config.py
----------
-Every tunable number in the RAG methodology lives here, and nowhere else.
-If a PMO lead wants to re-weight signals or change the Amber/Red cutoff,
-this is the only file that should need editing.
-
-See rag_methodology.md for the reasoning behind each of these values.
-"""
-
 from config.constants import GREEN, AMBER, RED
 
+from dotenv import load_dotenv
+load_dotenv()  # load GROQ_API_KEY from .env if present
 # ---------------------------------------------------------------------------
 # Signal weights (must sum to 1.0). Budget burn is intentionally absent —
 # it is not present in the source data; rag_engine redistributes weight
@@ -100,7 +92,7 @@ PHASE_OVERDUE_RATE_FLAG_THRESHOLD = 0.15
 # ---------------------------------------------------------------------------
 # LLM narrative generation (optional; template fallback always available)
 # ---------------------------------------------------------------------------
-GROQ_MODEL = "llama-3.1-8b-instant"
+GROQ_MODEL = "openai/gpt-oss-120b"
 GROQ_API_KEY_ENV_VAR = "GROQ_API_KEY"
 GROQ_TEMPERATURE = 0.3
 GROQ_MAX_TOKENS = 400

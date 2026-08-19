@@ -1,18 +1,4 @@
-"""
-presentation_generator.py
---------------------------
-Builds the 5-7 slide executive PowerPoint DIRECTLY from a PortfolioAnalysis
-+ list of ProjectResult objects — i.e. Phase 3 is fully automated, not a
-manually-built deck. Re-running main.py against a different set of project
-plans regenerates a different deck with no manual editing required.
-
-Scales from 2 projects to a large portfolio: project-level detail renders
-as cards for small portfolios and collapses to a table past
-CARD_LAYOUT_MAX_PROJECTS, so this doesn't break once run against 100+ plans.
-"""
-
 from __future__ import annotations
-
 from pptx import Presentation
 from pptx.util import Inches, Pt, Emu
 from pptx.dml.color import RGBColor

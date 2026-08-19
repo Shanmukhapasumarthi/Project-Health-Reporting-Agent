@@ -1,11 +1,3 @@
-"""
-signals.py
-----------
-Turns raw ProjectData into the 5 scored signals defined in the RAG
-methodology (see rag_methodology.md). All weights, thresholds, and keyword
-lists come from config.py — nothing here is hardcoded.
-"""
-
 from __future__ import annotations
 import datetime as dt
 

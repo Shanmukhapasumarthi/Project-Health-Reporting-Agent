@@ -1,12 +1,3 @@
-"""
-logger.py
----------
-Central logging setup. Every module calls get_logger(__name__) instead of
-print(), so log level / format / destination can be changed in one place
-(e.g. to route warnings to a file, or pipe to a monitoring tool once this
-runs on the weekly schedule unattended).
-"""
-
 import logging
 import sys
 

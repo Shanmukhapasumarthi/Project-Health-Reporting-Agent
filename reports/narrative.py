@@ -1,21 +1,3 @@
-"""
-narrative.py
-------------
-Turns a RAGResult into plain-English reasoning.
-
-Two modes:
-  1. LLM mode (preferred): if GROQ_API_KEY is set, sends the structured
-     signal evidence to Groq (model name from config.py, matching the
-     project's established default LLM stack) and asks it to write a tight,
-     leadership-ready explanation. The LLM is only ever asked to explain a
-     decision that the rule-based rag_engine already made — it never
-     decides the RAG status itself.
-  2. Template mode (fallback, always works offline): deterministically
-     assembles the same evidence into readable bullet points. This is what
-     runs in this sandbox / any environment without a Groq key, and is why
-     the agent never crashes or goes silent just because an API key isn't set.
-"""
-
 from __future__ import annotations
 import os
 

@@ -1,10 +1,3 @@
-"""
-helpers.py
-----------
-Small, generic, dependency-free helper functions used across the codebase.
-Nothing Excel-specific lives here — that belongs in core/excel_reader.py.
-"""
-
 from __future__ import annotations
 import datetime as dt
 from typing import Optional

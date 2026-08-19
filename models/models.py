@@ -1,10 +1,3 @@
-"""
-models.py
----------
-Every dataclass used across the agent, in one place. core/ and reports/
-modules import from here rather than declaring their own copies.
-"""
-
 from __future__ import annotations
 import datetime as dt
 from dataclasses import dataclass, field

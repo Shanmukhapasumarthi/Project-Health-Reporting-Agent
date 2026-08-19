@@ -1,14 +1,3 @@
-"""
-phase_analysis.py
-------------------
-Breaks a single project's tasks down by Phase/Milestone (e.g. UAT, Go Live,
-Migration) so downstream trend analysis can spot things like "most delays
-are concentrated in UAT" rather than just reporting per-project colors.
-
-Portfolio-wide phase aggregation (across many projects) lives in
-reports/portfolio_analyzer.py — this module only looks at one project.
-"""
-
 from __future__ import annotations
 import datetime as dt
 from collections import defaultdict

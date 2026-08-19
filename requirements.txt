@@ -1,4 +1,14 @@
-openpyxl>=3.1
-python-pptx>=1.0     # required — builds the executive presentation
-groq>=0.9             # optional — only needed for LLM-generated narratives
-schedule>=1.2          # optional — only needed for the --schedule bonus feature
+# Core Excel & Presentation Generators
+openpyxl>=3.1          # Reads and parses Smartsheet/MS Project exports (.xlsx)
+python-pptx>=1.0       # Generates executive PowerPoint presentations (.pptx)
+
+# LangGraph & Agent Orchestration Engine
+langgraph>=0.2.0       # Stateful graph workflow engine (State, Nodes, Edges)
+langchain-core>=0.3.0   # Base primitives for LangGraph execution
+
+# Interactive Web Dashboard UI
+streamlit>=1.30.0      # Web dashboard UI for file uploads, HITL approvals & downloads
+
+# Optional AI LLM Integration & Automation
+groq>=0.9              # LLM client for executive reasoning generation (llama-3.1-8b-instant)
+schedule>=1.2          # Weekly automated cron/schedule runner

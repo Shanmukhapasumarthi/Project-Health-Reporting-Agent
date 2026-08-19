@@ -1,11 +1,3 @@
-"""
-prompts.py
-----------
-LLM prompt templates, kept separate from narrative.py so the prompt can be
-iterated on (or A/B tested) without touching the calling logic.
-"""
-
-
 def weekly_explanation_prompt(project_name: str, rag) -> str:
     signal_summary = "\n".join(
         f"- {s.name} (weight {s.weight:.0%}, risk score {s.score:.0f}/100, "

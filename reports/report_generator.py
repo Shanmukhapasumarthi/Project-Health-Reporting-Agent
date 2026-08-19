@@ -1,17 +1,3 @@
-"""
-report_generator.py
---------------------
-Renders a single project's RAG result + explanation into a leadership-ready
-weekly markdown report.
-
-Structurally split in two, per review feedback:
-  - build_report_data()  -> plain dict of everything the report needs
-  - render_markdown()    -> pure templating over that dict
-This keeps business logic (what goes in the report) separate from
-formatting (how it looks), so the markdown template can be swapped for
-HTML/PDF later without touching the data-gathering code.
-"""
-
 from __future__ import annotations
 import datetime as dt
 

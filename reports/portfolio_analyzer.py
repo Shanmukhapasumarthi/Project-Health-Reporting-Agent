@@ -1,21 +1,3 @@
-"""
-portfolio_analyzer.py
----------------------
-The Phase-3 "trend across projects" intelligence layer. Takes the
-RAG-evaluated results for every project in the portfolio and derives:
-  - portfolio-level roll-up stats
-  - risk-tag vs. computed-score mismatches
-  - schedule-slippage prevalence across the whole portfolio
-  - phase-level hotspots (aggregated across every project, not per-project)
-  - programmatically generated insights + recommendations
-
-This module works for 2 projects or 200 — nothing here is hardcoded to a
-specific project name. With a small sample (as in this demo), the
-`sample_size_caveat` flag is set so downstream consumers (e.g. the
-presentation generator) soften claims of "trend" into "observation" rather
-than overstating statistical confidence.
-"""
-
 from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass

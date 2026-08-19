@@ -1,13 +1,3 @@
-"""
-excel_reader.py
-----------------
-Reads a Smartsheet-style "Project Plan" export (.xlsx) and turns it into a
-clean, agent-friendly ProjectData object (see models.py).
-
-Design principle: NEVER crash on messy data. Every field is read defensively;
-missing/garbled values are recorded as "unavailable" rather than raising.
-"""
-
 from __future__ import annotations
 
 import datetime as dt

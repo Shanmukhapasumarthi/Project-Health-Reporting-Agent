@@ -1,12 +1,3 @@
-"""
-constants.py
-------------
-Fixed labels and enums that describe the domain — as opposed to config.py,
-which holds *tunable* numbers (weights, thresholds, keyword lists). If a
-value is something a PMO lead might reasonably want to adjust, it belongs
-in config.py, not here.
-"""
-
 # RAG status labels
 GREEN = "GREEN"
 AMBER = "AMBER"

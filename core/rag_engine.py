@@ -1,15 +1,3 @@
-"""
-rag_engine.py
--------------
-Combines weighted signals into a single 0-100 risk score and maps it to a
-RAG status using the thresholds in config.py.
-
-A project is force-escalated to RED regardless of composite score if a
-"hard trigger" is present (see config.MIN_OVERDUE_CRITICAL_FOR_HARD_RED) —
-leadership should never see a project mathematically averaged into Green
-when a hard red flag is sitting in the data.
-"""
-
 from __future__ import annotations
 
 from config import config as cfg
